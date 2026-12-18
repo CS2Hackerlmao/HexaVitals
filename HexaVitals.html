@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HexaVitals</title>
+<meta name="claude:search" content="HexaVitals is a cyberpunk-styled Windows 11 PC health app concept with a home screen, an offline AI assistant chat panel and a team section. Click a team member’s name to see their 2026 achievements. Neon purple and cyan with a dark or light theme; includes System Health, Performance, Cleaner, Security, AI Doctor chat, Settings and About pages; also known as a PC doctor or system optimizer dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#07061a;--panel:#0e0b2b;--panel2:#171340;--line:#5b3cff;--cyan:#22d3ee;--purple:#a855f7;--text:#ecebff;--mute:#9a98c8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(900px 500px at 50% 0,#2a1070 0,transparent 70%);color:var(--text);font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;font-size:17px;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr) 330px;gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+.box{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:6px 22px 6px 22px;box-shadow:0 0 18px #5b3cff55,inset 0 0 20px #5b3cff22}
+/* sidebar */
+.side{padding:16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Orbitron","Segoe UI",sans-serif;font-weight:700;font-size:20px;margin-bottom:14px}
+.brand svg{width:40px;height:40px}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:none;text-align:left;width:100%;color:var(--mute)}
+.nav:hover{color:var(--text)}
+.nav.on{background:linear-gradient(90deg,#5b3cff,#3b6cff88);color:#fff;border-color:var(--purple)}
+.nav i{font-style:normal;width:20px;text-align:center;color:var(--cyan)}
+.os{margin-top:auto;padding-top:20px;font-size:14px;color:var(--mute)}
+.os b{display:block;color:var(--text);font-size:16px}
+/* main */
+.main{padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+.logo{width:min(300px,60%);filter:drop-shadow(0 0 24px #a855f7aa)}
+h1{margin:0;font-family:"Orbitron","Segoe UI",sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,7vw,76px);letter-spacing:-1px;line-height:1}
+h1 span{background:linear-gradient(90deg,#c084fc,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{letter-spacing:.45em;color:var(--mute);font-size:14px;text-align:center;margin:0}
+.team{width:100%;padding:18px}
+.team h2{margin:0 0 14px;text-align:center;font-family:"Orbitron","Segoe UI",sans-serif;font-size:18px;letter-spacing:.3em}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.mem{width:132px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:#0b0925;text-align:center;text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s,border-color .15s}
+.mem:hover,.mem:focus-visible{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 16px #22d3ee66}
+.av{width:78px;height:78px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:"Orbitron",sans-serif;font-weight:700;font-size:24px;background:radial-gradient(circle at 30% 25%,#7c3aed,#1e1b4b);border:2px solid var(--purple)}
+.mem span{display:block;font-weight:600;line-height:1.15}
+.mem small{display:block;margin-top:6px;color:var(--cyan);font-size:13px}
+.foot{font-size:13px;letter-spacing:.2em;color:var(--mute);text-align:center}
+/* achievements */
+.ach{width:100%;display:flex;flex-direction:column;gap:14px}
+.ach h2{margin:0;font-family:"Orbitron","Segoe UI",sans-serif;font-size:clamp(24px,4vw,34px)}
+.ach h2 em{font-style:normal;color:var(--cyan)}
+.back{align-self:flex-start;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.back:hover{border-color:var(--cyan)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute)}
+.tab.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.card{padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.card.hl{border-color:var(--cyan);box-shadow:0 0 22px #22d3ee55}
+.card .av{margin:0;flex:none;width:56px;height:56px;font-size:18px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card ul{margin:0;padding-left:18px;line-height:1.5}
+/* chat */
+.chat{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:560px}
+.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #5b3cff66;padding-bottom:10px}
+.hd b{font-family:"Orbitron",sans-serif;font-size:18px}
+.hd small{display:block;color:var(--mute)}
+.on-dot{color:#4ade80;font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto}
+.m{max-width:88%;padding:10px 14px;border-radius:14px;background:#221d55;line-height:1.3}
+.m.u{align-self:flex-end;background:#5b3cff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#120f33;border-radius:8px;padding:7px 10px;font-size:15px}
+.chip:hover{border-color:var(--cyan)}
+.send{display:flex;gap:8px}
+.send input{flex:1;min-width:0;background:#0b0925;border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--text);font:inherit}
+.send button{border:0;border-radius:12px;padding:0 16px;background:linear-gradient(90deg,#22d3ee,#5b3cff);color:#04030f;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap}.brand{width:100%;margin:0 0 6px}.nav{width:auto}.os{display:none}.chat{min-height:420px}}
+.view{width:100%;display:flex;flex-direction:column;gap:14px}
+.view h2{margin:0;font-family:"Orbitron","Segoe UI",sans-serif;font-size:clamp(22px,3.5vw,30px)}
+.sub{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{padding:14px}.stat small{display:block;color:var(--mute)}.stat b{font-size:21px;overflow-wrap:anywhere}
+.btn{align-self:flex-start;border:0;border-radius:12px;padding:10px 18px;background:linear-gradient(90deg,#22d3ee,#5b3cff);color:#04030f;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.sb{padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute)}
+.sb:hover{border-color:var(--cyan);color:var(--text)}.sb.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.bar{height:10px;border-radius:6px;background:#8884;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .6s}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #5b3cff66;border-radius:12px;background:#ffffff08}
+.item div{flex:1;min-width:0}.item small{display:block;color:var(--mute)}
+.pill{padding:2px 10px;border-radius:999px;font-size:14px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:#22a559}.warn{color:#d89a06}.idle{color:var(--mute)}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--cyan) calc(var(--p)*1%),#8884 0);display:grid;place-items:center;flex:none}
+.ring b{width:80px;height:80px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:26px}
+.sc{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.sc>.tx{flex:1;min-width:200px}
+input[type=checkbox]{accent-color:var(--purple);width:18px;height:18px}
+:root[data-theme=light]{--bg:#f1efff;--panel:#fff;--panel2:#ece8ff;--line:#8b6cff;--text:#1b1740;--mute:#585585;--cyan:#0e7490;color-scheme:light}
+:root[data-theme=light] body{background:#f1efff radial-gradient(900px 500px at 50% 0,#d9ceff 0,transparent 70%)}
+:root[data-theme=light] .mem,:root[data-theme=light] .chip,:root[data-theme=light] .send input{background:#fff}
+:root[data-theme=light] .m{background:#e6e0ff}:root[data-theme=light] .m.u{background:#5b3cff;color:#fff}
+:root[data-theme=light] .nav.on{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="box side" aria-label="Main">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#0b0925" stroke="url(#g)" stroke-width="3"/><rect x="18" y="20" width="22" height="16" rx="1.5" fill="none" stroke="url(#g)" stroke-width="2.5"/><rect x="42" y="18" width="6" height="22" rx="1.5" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M24 42h10M29 36v6" stroke="url(#g)" stroke-width="2.5"/></svg>
+      HexaVitals
+    </div>
+    <button class="nav on" data-go="home"><i>⌂</i>Home</button>
+    <button class="nav" data-go="health"><i>♥</i>System Health</button>
+    <button class="nav" data-go="performance"><i>▥</i>Performance</button>
+    <button class="nav" data-go="cleaner"><i>⌛</i>Cleaner</button>
+    <button class="nav" data-go="security"><i>⛨</i>Security</button>
+    <button class="nav" data-go="ai"><i>☻</i>AI Doctor</button>
+    <button class="nav" data-go="preferences"><i>⚙</i>Settings</button>
+    <button class="nav" data-go="about"><i>ⓘ</i>About</button>
+    <div class="os"><b>Windows 11</b>Optimized Experience</div>
+  </nav>
+
+  <main class="box main">
+    <section id="home" style="display:contents">
+      <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="HexaVitals logo: a PC inside a glowing hexagon">
+        <defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+        <polygon points="100,8 180,54 180,146 100,192 20,146 20,54" fill="#0b0925" stroke="url(#h)" stroke-width="7"/>
+        <polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="none" stroke="#22d3ee55" stroke-width="2"/>
+        <rect x="58" y="62" width="62" height="46" rx="3" fill="#150f3c" stroke="url(#h)" stroke-width="5"/>
+        <rect x="128" y="56" width="20" height="64" rx="3" fill="#150f3c" stroke="url(#h)" stroke-width="5"/>
+        <path d="M76 126h28M90 108v18" stroke="url(#h)" stroke-width="5"/>
+        <ellipse cx="100" cy="100" rx="88" ry="22" fill="none" stroke="#a855f7aa" stroke-width="2.5" transform="rotate(-14 100 100)"/>
+      </svg>
+      <h1>Hexa<span>Vitals</span></h1>
+      <p class="tag">DIAGNOSE • OPTIMIZE • STAY AHEAD</p>
+      <section class="box team" aria-labelledby="tm">
+        <h2 id="tm">TEAM MEMBERS</h2>
+        <div class="row" id="members"></div>
+      </section>
+      <p class="foot">A BCA PROJECT • ADVANCED DESKTOP APPLICATION • WINDOWS 11</p>
+    </section>
+
+    <section id="achv" class="ach" hidden>
+      <button class="back" data-go="home">← Back to home</button>
+      <h2>Achievements <em>2026</em></h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="cards" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+  <section id="health" class="view" hidden><h2>System Health</h2><p class="sub">Hardware details come from your browser. The Windows app reads real sensors. The checks below are a demo.</p><div class="grid" id="hw"></div><div class="box stat sc"><div class="ring" id="hring"><b>–</b></div><div class="tx"><b>Health score</b><small id="hsum">Run a health check to get your score.</small></div><button class="btn" id="hrun">Run health check</button></div><div class="list" id="hlist"></div></section>
+<section id="perf" class="view" hidden><h2>Performance</h2><p class="sub">Live demo values, updated every 1.5 seconds while this page is open.</p><div class="grid" id="meters"></div><div class="box stat"><small>CPU history</small><svg viewBox="0 0 300 60" preserveAspectRatio="none" style="width:100%;height:70px"><polyline id="spk" fill="none" stroke="#22d3ee" stroke-width="2" vector-effect="non-scaling-stroke" points=""/></svg></div><div class="list" id="procs"></div></section>
+<section id="clean" class="view" hidden><h2>Cleaner</h2><p class="sub">Demo data. Nothing is deleted from your device.</p><div class="list" id="clist"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="cscan">Scan</button><button class="btn" id="cgo" disabled>Clean selected</button><span id="cmsg" class="sub"></span></div><div class="bar"><i id="cbar"></i></div></section>
+<section id="sec" class="view" hidden><h2>Security</h2><p class="sub">Demo checks. Run the scan, then fix any warnings.</p><div class="box stat sc"><div class="ring" id="sring"><b>–</b></div><div class="tx"><b>Security score</b><small id="ssum">Run a security scan to get your score.</small></div><button class="btn" id="srun">Run security scan</button></div><div class="list" id="slist"></div></section>
+<section id="ai" class="view" hidden><h2>AI Doctor</h2><p class="sub">Works offline: answers come from the built-in troubleshooting knowledge base, no internet needed.</p><div class="box" style="padding:14px;display:flex;flex-direction:column;gap:10px;height:min(520px,65vh)"><div class="msgs" id="aim"></div><div class="chips" id="aichips"></div><div class="send"><input id="aiq" placeholder="Describe your PC problem or paste an error code…" aria-label="Message HexaVitals AI"><button id="aigo">Send</button></div></div></section>
+<section id="set" class="view" hidden><h2>Settings</h2><div class="box stat"><b>Appearance</b><small style="margin:4px 0 10px">Choose how HexaVitals looks.</small><div class="tabs"><button class="sb" data-theme="dark">Dark</button><button class="sb" data-theme="light">Light</button></div></div></section>
+<section id="about" class="view" hidden><h2>About HexaVitals</h2><p class="sub">Diagnose, optimize and stay ahead. An offline PC health assistant for Windows 11, built as a BCA project.</p><div class="box stat"><b>Made by the five of us</b><div class="row" id="abt" style="margin-top:12px"></div></div><div class="grid"><div class="box stat"><small>Version</small><b>1.0 preview</b></div><div class="box stat"><small>Platform</small><b>Windows 11</b></div><div class="box stat"><small>AI assistant</small><b>HexaVitals AI (offline)</b></div></div></section>
+  </main>
+
+  <aside class="box chat" aria-label="HexaVitals AI">
+    <div class="hd"><div><b>HexaVitals AI</b><small>Your personal PC assistant</small></div><span class="on-dot">● Online</span></div>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <div class="m">Hey! I’m HexaVitals AI. What problem are you experiencing with your PC?</div>
+      <div class="m u">My PC is running slowly.</div>
+      <div class="m">Let’s investigate! I’ll check your system performance, startup apps and background processes.</div>
+    </div>
+    <div class="chips">
+      <button class="chip" data-q="Run System Scan">⚡ Run System Scan</button>
+      <button class="chip" data-q="Check Performance">▥ Check Performance</button>
+      <button class="chip" data-q="Get Troubleshooting Tips">🔧 Get Troubleshooting Tips</button>
+    </div>
+    <div class="send"><input id="q" placeholder="Ask HexaVitals AI…" aria-label="Ask HexaVitals AI"><button id="go" aria-label="Send">Send</button></div>
+  </aside>
+</div>
+
+<script>
+var TEAM=[
+ {id:"srijita",name:"Srijita Das",ini:"SD",items:["Created a website where we can chat to an AI bot for game related stuff like guides and maps."]},
+ {id:"shreyas",name:"Shreyas Singha",ini:"SS",items:["Created a working shopping website using HTML, CSS and Python."]},
+ {id:"susmita",name:"Susmita Maity",ini:"SM",items:["Created a website where we can create templates for anything."]},
+ {id:"soham",name:"Soham Chatterjee",ini:"SC",items:["Made a working Android Application Package (APK) of a moto gallery."]},
+ {id:"srinjoy",name:"Srinjoy Saha",ini:"SJ",items:["Made a Library Management System with HTML.","Made a working Android Application Package (APK) for a game named Helldivers 2.","Made a working PC application which checks your PC thoroughly and helps you with an AI chatbot for various tasks."]}
+];
+var $=function(s){return document.querySelector(s)};
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+$("#members").innerHTML=TEAM.map(function(m){
+  var n=m.name.split(" ");
+  return '<a class="mem" href="#achievements-'+m.id+'"><div class="av" aria-hidden="true">'+m.ini+'</div><span>'+esc(n[0])+'<br>'+esc(n[1])+'</span><small>2026 achievements</small></a>';
+}).join("");
+$("#tabs").innerHTML=TEAM.map(function(m){return '<button class="tab" role="tab" data-id="'+m.id+'">'+esc(m.name)+'</button>'}).join("");
+$("#cards").innerHTML=TEAM.map(function(m){
+  return '<article class="box card" id="c-'+m.id+'"><div class="av" aria-hidden="true">'+m.ini+'</div><div><h3>'+esc(m.name)+'</h3><ul>'+m.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join("")+'</ul></div></article>';
+}).join("");
+
+function routeOld(){
+  var h=(location.hash||"#home").slice(1), ach=h.indexOf("achievements")===0;
+  $("#home").hidden=ach; $("#achv").hidden=!ach;
+  document.querySelectorAll(".nav[data-go]").forEach(function(b){b.classList.toggle("on",!ach)});
+  if(!ach)return;
+  var id=h.split("-")[1]||"";
+  document.querySelectorAll(".tab").forEach(function(t){var on=t.dataset.id===id;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)});
+  document.querySelectorAll(".card").forEach(function(c){
+    c.classList.toggle("hl",c.id==="c-"+id);
+    c.hidden=!!id&&c.id!=="c-"+id;
+  });
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");
+  if(g){location.hash=g.dataset.go;return}
+  var t=e.target.closest(".tab");
+  if(t){var cur=location.hash==="#achievements-"+t.dataset.id;location.hash=cur?"achievements":"achievements-"+t.dataset.id;return}
+  var n=e.target.closest("[data-note]");
+  if(n){say("Offline mode: the “"+n.dataset.note+"” module isn’t built into this preview yet.");return}
+  var c=e.target.closest("[data-q]");
+  if(c){ask(c.dataset.q)}
+});
+function add(t,u){var d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e9}
+function say(t){add(t,false)}
+var KB=[
+ [/slow|lag|freez/i,"Common causes of a slow PC: too many startup apps, high RAM use, a nearly full drive. Open Task Manager (Ctrl+Shift+Esc) and sort by CPU and Memory."],
+ [/error|code|0x/i,"Share the Windows error code (for example 0x80070057) and I’ll explain it from the built-in offline knowledge base."],
+ [/scan/i,"Running system scan… checking CPU, GPU, RAM, storage and startup items. (Preview only: no real scan happens here.)"],
+ [/perform/i,"Performance check: I’d review CPU load, available RAM and disk activity, then suggest which background processes to close."],
+ [/tip|troubleshoot/i,"Step 1: restart. Step 2: update drivers. Step 3: run sfc /scannow in an admin terminal. Step 4: check disk space."]
+];
+function ask(q){
+  add(q,true);
+  var r=KB.filter(function(k){return k[0].test(q)})[0];
+  setTimeout(function(){say(r?r[1]:"I’m running offline with my built-in troubleshooting knowledge base. Tell me more about the symptoms: when it started, and what changed.")},300);
+}
+$("#go").onclick=function(){var v=$("#q").value.trim();if(v){$("#q").value="";ask(v)}};
+$("#q").addEventListener("keydown",function(e){if(e.key==="Enter")$("#go").click()});
+/* ---- modules ---- */
+var S={},tm;
+function total(a){return a.reduce(function(x,y){return x+y},0)}
+function fmt(mb){return mb>=1000?(mb/1000).toFixed(1)+" GB":mb+" MB"}
+$("#abt").innerHTML=$("#members").innerHTML;
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("hv-theme",t)}catch(e){}document.querySelectorAll(".sb[data-theme]").forEach(function(b){b.classList.toggle("on",b.dataset.theme===t)})}
+var th0="dark";try{th0=localStorage.getItem("hv-theme")||"dark"}catch(e){}setTheme(th0);
+/* health + security checklists */
+function checklist(el,data,ring,sumEl,btn,key){
+ var st=data.map(function(){return "idle"});
+ function draw(){
+  el.innerHTML=data.map(function(d,i){var s=st[i],lab={idle:"Not checked",run:"Checking…",ok:"Good",warn:"Needs attention"}[s];
+   return '<div class="item"><div><b>'+d[0]+'</b><small>'+(s==="warn"?d[2]:d[1])+'</small></div><span class="pill '+(s==="warn"?"warn":s==="ok"?"ok":"idle")+'">'+lab+'</span>'+(s==="warn"?'<button class="sb" data-fix="'+i+'">Fix</button>':'')+'</div>'}).join("");
+  if(st.every(function(s){return s==="ok"||s==="warn"})){
+   var p=Math.round(st.filter(function(s){return s==="ok"}).length/data.length*100);
+   ring.style.setProperty("--p",p);ring.querySelector("b").textContent=p;
+   var w=data.filter(function(d,i){return st[i]==="warn"}).map(function(d){return d[0]});S[key]=w;
+   sumEl.textContent=w.length?w.length+" need attention: "+w.join(", ")+".":"Everything looks healthy."}
+ }
+ btn.onclick=function(){btn.disabled=true;st=st.map(function(){return "idle"});var i=0;
+  (function next(){if(i>=data.length){btn.disabled=false;draw();return}
+   st[i]="run";draw();var j=i;setTimeout(function(){st[j]=data[j][3]?"warn":"ok";i++;next()},450)})()};
+ el.onclick=function(e){var f=e.target.closest("[data-fix]");if(!f)return;var i=+f.dataset.fix;data[i][3]=false;st[i]="ok";draw()};
+ draw();
+}
+var HC=[["Disk health (SMART)","Drive reports no errors.","Drive shows bad sectors. Back up your files.",false],["CPU temperature","Within the normal range.","Running hot. Clean the fans and vents.",false],["Memory","No errors found in the quick check.","Memory errors detected.",false],["Drivers","All drivers are up to date.","2 drivers are out of date (graphics, Wi-Fi).",true],["Windows updates","Windows is up to date.","3 updates are waiting to install.",true],["Startup apps","Startup load is light.","9 apps launch at startup.",true]];
+var SK=[["Firewall","Windows Firewall is on.","Firewall is off for private networks.",false],["Real-time protection","Antivirus is active.","Real-time protection is turned off.",true],["Virus definitions","Definitions are current.","Definitions are 6 days old.",true],["User Account Control","UAC is set to notify.","UAC is set to never notify.",false],["Drive encryption","BitLocker is on.","BitLocker is not enabled.",true],["Startup items","No suspicious startup items.","1 unsigned startup item found.",false],["Open ports","No risky ports open.","Port 3389 (Remote Desktop) is open.",true]];
+checklist($("#hlist"),HC,$("#hring"),$("#hsum"),$("#hrun"),"health");
+checklist($("#slist"),SK,$("#sring"),$("#ssum"),$("#srun"),"sec");
+var hw=[["CPU threads",navigator.hardwareConcurrency||"n/a"],["Memory (reported)",navigator.deviceMemory?navigator.deviceMemory+" GB or more":"n/a"],["Platform",(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"n/a"],["Screen",screen.width+" × "+screen.height],["Network",navigator.onLine?"Online":"Offline"],["Browser storage","checking…"]];
+function drawHw(){$("#hw").innerHTML=hw.map(function(h){return '<div class="box stat"><small>'+h[0]+'</small><b>'+esc(String(h[1]))+'</b></div>'}).join("")}
+drawHw();
+if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){hw[5][1]=(e.usage/1048576).toFixed(1)+" MB used";drawHw()}).catch(function(){hw[5][1]="n/a";drawHw()});else{hw[5][1]="n/a";drawHw()}
+/* performance */
+var P={cpu:30,ram:55,disk:12,net:8},H=[],procs=[["Chrome",18,900],["Windows Defender",6,320],["Teams",9,610],["Spotify",4,280],["OneDrive",3,190],["Search Indexer",5,150]];
+function jit(v,lo,hi,d){return Math.max(lo,Math.min(hi,v+(Math.random()-.5)*d))}
+function drawProcs(){$("#procs").innerHTML=procs.length?procs.map(function(p,i){return '<div class="item"><div><b>'+p[0]+'</b><small>CPU '+p[1]+'% · '+p[2]+' MB</small></div><button class="sb" data-end="'+i+'">End task</button></div>'}).join(""):'<p class="sub">No background tasks left to end.</p>'}
+function perfTick(){
+ P.cpu=jit(P.cpu,5,95,22);P.ram=jit(P.ram,40,85,6);P.disk=jit(P.disk,2,70,20);P.net=jit(P.net,1,60,18);S.cpu=P.cpu;H.push(P.cpu);if(H.length>40)H.shift();
+ $("#meters").innerHTML=[["CPU",P.cpu],["Memory",P.ram],["Disk",P.disk],["Network",P.net]].map(function(m){return '<div class="box stat"><small>'+m[0]+'</small><b>'+Math.round(m[1])+'%</b><div class="bar"><i style="width:'+m[1]+'%"></i></div></div>'}).join("");
+ $("#spk").setAttribute("points",H.map(function(v,i){return (i*300/39).toFixed(1)+","+(58-v*.56).toFixed(1)}).join(" "));
+}
+drawProcs();
+/* cleaner */
+var C=[["Temporary files",1400],["Browser cache",860],["Recycle Bin",320],["Windows Update leftovers",2100],["Thumbnail cache",140],["Crash dumps",480]],cs=C.map(function(){return null}),cOn=C.map(function(){return true});
+function drawC(){$("#clist").innerHTML=C.map(function(c,i){return '<label class="item"><input type="checkbox" data-c="'+i+'"'+(cOn[i]?" checked":"")+'><div><b>'+c[0]+'</b></div><span class="pill idle">'+(cs[i]===null?"Not scanned":fmt(cs[i]))+'</span></label>'}).join("")}
+drawC();
+$("#clist").onchange=function(e){cOn[+e.target.dataset.c]=e.target.checked};
+function prog(done){var b=$("#cbar"),w=0;b.style.width="0";$("#cscan").disabled=$("#cgo").disabled=true;var t=setInterval(function(){w+=8;b.style.width=Math.min(w,100)+"%";if(w>=108){clearInterval(t);$("#cscan").disabled=false;done()}},120)}
+$("#cscan").onclick=function(){$("#cmsg").textContent="Scanning…";prog(function(){cs=C.map(function(c){return c[1]});S.junk=total(cs);$("#cmsg").textContent=fmt(S.junk)+" can be cleaned.";$("#cgo").disabled=false;drawC()})};
+$("#cgo").onclick=function(){var f=0;$("#cmsg").textContent="Cleaning…";prog(function(){cs=cs.map(function(v,i){if(cOn[i]&&v){f+=v;return 0}return v});S.junk=total(cs);$("#cmsg").textContent="Freed "+fmt(f)+" (demo).";drawC()})};
+/* AI doctor: offline rule-based knowledge base */
+var ERR={"0x80070057":"The parameter is incorrect. Often a corrupted update cache or a bad disk setting. Run sfc /scannow, then DISM /Online /Cleanup-Image /RestoreHealth.","0x80070005":"Access denied. Run the app as administrator and check folder permissions and security software.","0xc000007b":"The app could not start correctly, usually a 32-bit/64-bit mismatch. Reinstall the Visual C++ Redistributables and DirectX.","0xc0000005":"Access violation: a program touched memory it shouldn’t. Update the app and drivers, then run a memory test.","0x80004005":"Unspecified error, often permissions or a locked file. Restart, then retry as administrator.","0x800f0922":"Windows Update could not finish, often low System Reserved space or an active VPN. Disconnect the VPN and retry.","0x80070002":"File not found: missing update or app files. Run the Windows Update troubleshooter."};
+var TOPICS=[
+ [/startup|boot|start up/,"Slow starts usually come from too many startup apps. Open Task Manager > Startup apps and disable high-impact ones you don’t need.","Also check that Fast startup is on (Power options), and that the PC boots from an SSD. A full drive slows boot too."],
+ [/slow|\blag|sluggish|freez|hang|perform|speed/,"A slow PC usually means heavy startup apps, low free RAM or a nearly full drive. Press Ctrl+Shift+Esc, sort by CPU and Memory, and close what you don’t need. The Performance module shows live readings.","Next: run the Cleaner, install pending Windows updates, and restart. If it’s still slow, an SSD upgrade or more RAM helps most."],
+ [/\bram\b|memory/,"High memory use is usually too many browser tabs or a leaking app. Check Task Manager > Memory and restart the biggest consumer.","If RAM stays above 80% with light use, consider adding more. Run Windows Memory Diagnostic if you suspect faulty RAM."],
+ [/cpu|processor|overheat|\bhot\b|temperature|\bfan|noise|thermal/,"Heat and fan noise point to dust or a busy CPU. Check Task Manager for runaway processes, then clean vents and fans.","Make sure the laptop has airflow, avoid soft surfaces, and consider repasting the CPU if temperatures stay above 90°C under light load."],
+ [/gpu|graphics|fps|game|gaming|display/,"Low FPS or glitches are often old graphics drivers. Update from NVIDIA, AMD or Intel, and set Windows power mode to High performance.","Lower in-game settings, close background apps, and check GPU temperature. A clean driver install (DDU) fixes stubborn issues."],
+ [/disk|storage|ssd|hdd|drive|space|\bfull\b/,"A drive above 90% full slows Windows. Run the Cleaner, uninstall unused apps and move big files elsewhere.","Use Settings > System > Storage to see what takes space. Keep at least 15% of an SSD free."],
+ [/blue screen|bsod|crash|restarts?\b/,"Blue screens usually come from drivers, faulty RAM or overheating. Note the stop code on the screen and tell me, or paste it here.","Boot into Safe Mode, uninstall recent drivers or updates, and run sfc /scannow and Windows Memory Diagnostic."],
+ [/wi-?fi|internet|network|ethernet|dns/,"For connection trouble, restart the router, toggle Airplane mode, then run Settings > Network > Network reset if needed.","In an admin terminal run ipconfig /flushdns, then update the network adapter driver."],
+ [/virus|malware|ransom|hack|security|suspicious|pop-?up/,"Run a full Windows Security scan and check the Security module. Remove unknown apps and browser extensions.","Change important passwords from a clean device, and enable BitLocker and the firewall."],
+ [/update/,"Open Settings > Windows Update and install everything pending. If it fails, run the Windows Update troubleshooter.","Still stuck? Free some disk space, disconnect any VPN, and try again."],
+ [/battery|charge/,"For battery drain, check Settings > System > Power & battery for top apps and lower screen brightness.","Run powercfg /batteryreport to see wear. Below 60% of design capacity, consider replacing the battery."]
+];
+var last=null;
+function brain(q){
+ var t=q.toLowerCase(),code=t.match(/0x[0-9a-f]{4,8}/);
+ if(code){last=null;return ERR[code[0]]?code[0]+": "+ERR[code[0]]:"I don’t have "+code[0]+" in my offline list yet. Check Event Viewer > Windows Logs > System for its source, and tell me what you were doing when it appeared."}
+ if(/^(hi|hello|hey|yo)\b/.test(t))return "Hi! Describe what your PC is doing, paste an error code like 0x80070057, or ask me to explain your latest scan results.";
+ if(/thank/.test(t))return "Happy to help. Ask me anything else about your PC.";
+ if(/tip|troubleshoot/.test(t))return "General fix order: 1) restart, 2) install Windows and driver updates, 3) run sfc /scannow in an admin terminal, 4) free disk space, 5) scan for malware. Tell me your symptom for specific steps.";
+ if(/(run|start) .*scan/.test(t))return "Use the System Health, Security and Cleaner modules to run scans. When they finish, ask me to explain the results.";
+ if(/scan|result|analy[sz]e|recommend/.test(t)){
+  var f=[];if(S.health&&S.health.length)f.push("System Health: "+S.health.join(", "));if(S.sec&&S.sec.length)f.push("Security: "+S.sec.join(", "));if(S.junk)f.push("Cleaner: "+fmt(S.junk)+" of junk can be removed");if(S.cpu)f.push("Performance: CPU was at "+Math.round(S.cpu)+"%");
+  return f.length?"Here is what your latest scans found. "+f.join(". ")+". I’d fix the Security items first, then run the Cleaner, then update drivers.":"I haven’t seen any scan results yet. Run a check in System Health, Security or Cleaner, then ask me again."}
+ var hit=TOPICS.filter(function(x){return x[0].test(t)})[0],fu=/\b(more|next|how|detail|then what|what else|steps)\b/.test(t);
+ if(hit){var again=last===hit&&fu;last=hit;return again?hit[2]:hit[1]}
+ if(last&&fu)return last[2];
+ return "I’m not sure yet. I run offline, so I only know common PC problems. Describe the symptom (slow, crashes, overheating, no Wi-Fi) or paste an error code.";
+}
+function chatTo(box,q){var d=document.createElement("div");d.className="m u";d.textContent=q;box.appendChild(d);var r=document.createElement("div");r.className="m";r.textContent="…";box.appendChild(r);box.scrollTop=1e9;setTimeout(function(){r.textContent=brain(q);box.scrollTop=1e9},450)}
+ask=function(q){chatTo($("#msgs"),q)};
+function aiSend(){var v=$("#aiq").value.trim();if(v){$("#aiq").value="";chatTo($("#aim"),v)}}
+$("#aigo").onclick=aiSend;$("#aiq").addEventListener("keydown",function(e){if(e.key==="Enter")aiSend()});
+$("#aim").innerHTML='<div class="m">Hi, I’m HexaVitals AI. Tell me what’s wrong with your PC, paste a Windows error code, or ask me to explain your scan results.</div>';
+$("#aichips").innerHTML=["My PC is slow","Explain error 0x80070057","Why is my PC overheating?","Explain my scan results"].map(function(s){return '<button class="chip" data-ai="'+s+'">'+s+'</button>'}).join("");
+document.addEventListener("click",function(e){
+ var t=e.target.closest(".sb[data-theme]");if(t)setTheme(t.dataset.theme);
+ var en=e.target.closest("[data-end]");if(en){procs.splice(+en.dataset.end,1);drawProcs()}
+ var a=e.target.closest("[data-ai]");if(a)chatTo($("#aim"),a.dataset.ai);
+});
+/* routing */
+var VIEWS={home:"home",achievements:"achv",health:"health",performance:"perf",cleaner:"clean",security:"sec",ai:"ai",preferences:"set",about:"about"};
+function route(){
+ routeOld();
+ var k=(location.hash||"#home").slice(1).split("-")[0];if(!VIEWS[k])k="home";
+ Object.keys(VIEWS).forEach(function(n){$("#"+VIEWS[n]).hidden=n!==k});
+ document.querySelectorAll(".nav[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===k)});
+ clearInterval(tm);if(k==="performance"){perfTick();tm=setInterval(perfTick,1500)}
+}
+route();
+</script>
+</body>
+</html>
